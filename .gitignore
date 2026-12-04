@@ -1,0 +1,46 @@
+# Maven and Gradle build output
+**/target/
+**/build/
+.gradle/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# Keep Maven Wrapper binaries if a future exercise uses the wrapper
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+out/
+.project
+.classpath
+.settings/
+.springBeans
+.sts4-cache/
+
+# Compiled files, logs, and temporary files
+*.class
+*.log
+logs/
+*.tmp
+*.swp
+*.bak
+
+# Environment variables and local configuration containing secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-dev.properties
+application-dev.yml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

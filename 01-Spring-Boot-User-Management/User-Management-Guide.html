@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Boot User Management Guide</title>
+  <style>
+    body { max-width: 920px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.6 system-ui, sans-serif; color: #202631; }
+    h1, h2 { color: #174a72; } code, pre { background: #f1f4f7; border-radius: 4px; } code { padding: .1rem .3rem; }
+    pre { padding: 1rem; overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #ccd4dc; padding: .55rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Spring Boot User Management</h1>
+  <p>A beginner-friendly REST API for creating, viewing, editing, and deleting user records. It uses a layered design: the controller handles HTTP, the service applies business rules, and the repository uses JPA to store data in MySQL.</p>
+
+  <h2>Technologies</h2>
+  <p>Java 21, Spring Boot 3.5, Maven, Spring Web, Spring Data JPA, Hibernate, MySQL, Jakarta Validation, JUnit 5, Mockito, and Postman.</p>
+
+  <h2>Folder structure</h2>
+  <pre>src/main/java/com/example/usermanagement/
+├── UserManagementApplication.java
+├── config/WebConfig.java
+├── controller/UserController.java
+├── dto/UserRequest.java, UserResponse.java
+├── exception/DuplicateEmailException.java
+├── exception/GlobalExceptionHandler.java
+├── exception/UserNotFoundException.java
+├── model/User.java
+├── repository/UserRepository.java
+└── service/UserService.java
+src/main/resources/application.properties
+src/test/java/com/example/usermanagement/service/UserServiceTest.java</pre>
+
+  <h2>Application architecture</h2>
+  <p><strong>HTTP request → UserController → UserService → UserRepository → MySQL.</strong> The request DTO validates incoming fields. The service checks email uniqueness and converts between entities and response DTOs. The exception handler turns common errors into readable JSON with suitable HTTP status codes.</p>
+
+  <h2>API endpoints</h2>
+  <table><thead><tr><th>Method</th><th>Path</th><th>Successful response</th></tr></thead><tbody>
+    <tr><td>POST</td><td>/users</td><td>201 Created with the new user</td></tr>
+    <tr><td>GET</td><td>/users</td><td>200 OK with an array of users</td></tr>
+    <tr><td>GET</td><td>/users/{id}</td><td>200 OK with one user, or 404</td></tr>
+    <tr><td>PUT</td><td>/users/{id}</td><td>200 OK with the updated user, or 404</td></tr>
+    <tr><td>DELETE</td><td>/users/{id}</td><td>204 No Content, or 404</td></tr>
+  </tbody></table>
+
+  <h2>Sample JSON</h2>
+  <p>Use this body for POST and PUT. Name cannot be blank, email must be valid and unique, and the phone number must be exactly 10 digits. Requests may use either <code>phoneNumber</code> or the shorter <code>phone</code> field; responses use <code>phoneNumber</code>.</p>
+  <pre>{
+  "name": "Asha Rao",
+  "email": "asha@example.com",
+  "phone": "9876543210"
+}</pre>
+  <p>POST and GET responses look like this:</p>
+  <pre>{
+  "id": 1,
+  "name": "Asha Rao",
+  "email": "asha@example.com",
+  "phoneNumber": "9876543210"
+}</pre>
+  <p>Validation errors return HTTP 400, duplicate email returns 409, and a missing user returns 404. Error responses include <code>status</code>, <code>error</code>, and <code>message</code>; validation responses also include <code>fieldErrors</code>.</p>
+
+  <h2>Run the application</h2>
+  <ol>
+    <li>Install Java 21, Maven, and MySQL.</li>
+    <li>Create the database in MySQL: <code>CREATE DATABASE user_management;</code></li>
+    <li>Set <code>DB_USERNAME</code> and <code>DB_PASSWORD</code> in your environment. Optionally set <code>DB_URL</code>. The defaults target local MySQL user <code>root</code> with an empty password; provide your own settings through environment variables.</li>
+    <li>From the project folder, run <code>mvn spring-boot:run</code>. The app listens at <code>http://localhost:8080</code>. Hibernate creates or updates the <code>users</code> table.</li>
+    <li>In Postman, send requests to <code>http://localhost:8080/users</code> with <code>Content-Type: application/json</code> for POST and PUT.</li>
+  </ol>
+  <p>Run automated tests with <code>mvn test</code>. Tests use mocks and do not need a running MySQL server.</p>
+</body>
+</html>
